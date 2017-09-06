@@ -36,7 +36,8 @@ GAUGG	CCUGUAC	C7.2
 UAUGG	CCUGAAG	C7.9
 GAGGG	CCCUAAC	IC3
 GUAGG	CCUAAAC	VC2
-```gives the sequence of 10 distinct receptors, with distinct names (r_name). 
+```
+gives the sequence of 10 distinct receptors, with distinct names (r_name). 
 
 The 'loop' file has to have a column named 'seq', e.g.:
 ```
