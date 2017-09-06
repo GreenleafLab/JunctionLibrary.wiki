@@ -10,20 +10,22 @@ To assemble a set of tectoRNA chip pieces, you can use the following script:
 python ~/JunctionLibrary/assemble_tecto_seqs.py -h
 
   -h, --help            show this help message and exit
-  -l LOOPS, --loops LOOPS
-                        loop sequences
-  -a ADAPTER_SEQS, --adapter_seqs ADAPTER_SEQS
-                        side1 and side2 of the adapter sequences
-  -b BASE_SEQS, --base_seqs BASE_SEQS
-                        side1 and side2 of the base sequence helix of tectoRNA
-  -r RECEPTOR_SEQS, --receptor_seqs RECEPTOR_SEQS
-                        side1 and side2 of the receptor sequence
-  -s HELIX_SEQS, --helix_seqs HELIX_SEQS
-                        side1 and side2 of the helix sequences
+  -a STARTING_SEQ, --starting_seq STARTING_SEQ
+                        seed sequence, i.e. a loop. Must hve "seq" column.
+  -b ADD_SEQS [ADD_SEQS ...], --add_seqs ADD_SEQS [ADD_SEQS ...]
+                        list of filenames of sequences to add. All should have
+                        columns "side1" and "side2" of the adapter sequences
   -out OUT_FILE, --out_file OUT_FILE
                         file to save output
 ```
-Each of the sequence files (with the exception of the loop) has to have columns 'side1' and 'side2', each of which gives the sequence (5' to 3') of the segment 5' of the loop (side1) or 3' of the loop (side2). All other columns are assumed to be annotations. For example, the file:
+The inputs are separated into two arguments. 'starting_seq' should be a single filename that has a column 'seq' onto which all of the other sequences are added. In the tectoRNA, this is the tetraloop, i.e.:
+```
+seq	loop_name
+GGAA	GGAA
+```
+(Any other column besides 'seq' is assumed to be an annotation.)
+
+The argument 'add_seqs' can be multiple filenames, given in the order that they should be added to the starting seq. For example, the tectoRNA may provide the helix sequence, then the receptor sequences, then the base helix sequences. Or it may provide the helix sequence above a junction, the junction sequence, the helix sequence below the junction, then the receptor and base helix sequences. Each of these files has to have columns 'side1' and 'side2', each of which gives the sequence (5' to 3') of the segment 5' of the loop (side1) or 3' of the loop (side2). All other columns are assumed to be annotations. For example, the file:
 ```
 side1	side2	r_name
 UAUGG	CCUAAG	11ntR
@@ -39,13 +41,49 @@ GUAGG	CCUAAAC	VC2
 ```
 gives the sequence of 10 distinct receptors, with distinct names (r_name). 
 
-The 'loop' file has to have a column named 'seq', e.g.:
-```
-seq	loop_name
-GGAA	GGAA
-```
-
 In the `assemble_tecto_seqs` script, all of the combinations of loop, helix, receptor, base, and adapters are saved in a final output file.
+For example, the command:
+```
+python ~/JunctionLibrary/assemble_tecto_seqs -a seq_params/loop_1.dat -b seq_params/helix_sides_8.dat seq_params/receptors_2.dat seq_params/base_1.dat -out tecto_rnas_16.dat
+```
+Would generate 16 possible sequnecse, with 8 different helical contexts and 2 different receptors, like the output below: (all files should be included in JunctionLibrary/seq_params/ directory.)
+```
+                                                  seq loop_name starting_seq  \
+0     CUAGGAUAUGGAAUGCACAGGGGAACCUGUGCAUUCCUAAGUCCUAG      GGAA         GGAA
+1    CUAGGAGAGGGAAUGCACAGGGGAACCUGUGCAUUCCCUAACUCCUAG      GGAA         GGAA
+2     CUAGGAUAUGGACAACCUUGGGGAACCAAGGUUGUCCUAAGUCCUAG      GGAA         GGAA
+3    CUAGGAGAGGGACAACCUUGGGGAACCAAGGUUGUCCCUAACUCCUAG      GGAA         GGAA
+4     CUAGGAUAUGGGGAGGUCUUGGGAACAAGACCUCCCCUAAGUCCUAG      GGAA         GGAA
+5    CUAGGAGAGGGGGAGGUCUUGGGAACAAGACCUCCCCCUAACUCCUAG      GGAA         GGAA
+6     CUAGGAUAUGGGGGGAUCUUGGGAACAAGAUCCCCCCUAAGUCCUAG      GGAA         GGAA
+7    CUAGGAGAGGGGGGGAUCUUGGGAACAAGAUCCCCCCCUAACUCCUAG      GGAA         GGAA
+8    CUAGGAUAUGGAAGCCGGUCGGGAACGACCAGGCUUCCUAAGUCCUAG      GGAA         GGAA
+9   CUAGGAGAGGGAAGCCGGUCGGGAACGACCAGGCUUCCCUAACUCCUAG      GGAA         GGAA
+10  CUAGGAUAUGGAAGCCGGUCGGGAACGACCGUGGCUUCCUAAGUCCUAG      GGAA         GGAA
+11  CUAGGAGAGGGAAGCCGGUCGGGAACGACCGUGGCUUCCCUAACUC...      GGAA         GGAA
+12   CUAGGAUAUGGAAGCGACGUCGGGAACGACGCGCUUCCUAAGUCCUAG      GGAA         GGAA
+13  CUAGGAGAGGGAAGCGACGUCGGGAACGACGCGCUUCCCUAACUCCUAG      GGAA         GGAA
+14    CUAGGAUAUGGAACUGAGUCGGGAACGACUGAGUUCCUAAGUCCUAG      GGAA         GGAA
+15   CUAGGAGAGGGAACUGAGUCGGGAACGACUGAGUUCCCUAACUCCUAG      GGAA         GGAA
+
+   old_idx junction_seq helix_one_length length r_name  b_name
+0    35600          NaN              NaN     10  11ntR  normal
+1    35600          NaN              NaN     10   IC3   normal
+2    34890          NaN              NaN     10  11ntR  normal
+3    34890          NaN              NaN     10   IC3   normal
+4    35275          NaN              NaN     10  11ntR  normal
+5    35275          NaN              NaN     10   IC3   normal
+6    35311          NaN              NaN     10  11ntR  normal
+7    35311          NaN              NaN     10   IC3   normal
+8    14007   CCGG_CCAGG                3     10  11ntR  normal
+9    14007   CCGG_CCAGG                3     10   IC3   normal
+10   14073  CCGG_CCGUGG                3     10  11ntR  normal
+11   14073  CCGG_CCGUGG                3     10   IC3   normal
+12   13802   CGACG_CGCG                3     10  11ntR  normal
+13   13802   CGACG_CGCG                3     10   IC3   normal
+14   13854  CUGAG_CUGAG                2     10  11ntR  normal
+15   13854  CUGAG_CUGAG                2     10   IC3   normal
+```
 
 ### Generating mutant sequences
 IF you want to generate single mutations of a set of sequences, you can use the script:
