@@ -25,7 +25,7 @@ GGAA	GGAA
 ```
 (Any other column besides 'seq' is assumed to be an annotation.)
 
-The argument 'add_seqs' can be multiple filenames, given in the order that they should be added to the starting seq. For example, the tectoRNA may provide the helix sequence, then the receptor sequences, then the base helix sequences. Or it may provide the helix sequence above a junction, the junction sequence, the helix sequence below the junction, then the receptor and base helix sequences. Each of these files has to have columns 'side1' and 'side2', each of which gives the sequence (5' to 3') of the segment 5' of the loop (side1) or 3' of the loop (side2). All other columns are assumed to be annotations. For example, the file:
+The argument 'add_seqs' can be multiple filenames, given in the order that they should be added to the starting seq. For example, to generate a tectoRNA, you must provide the helix sequence, then the receptor sequences, then the base helix sequences. Another option is to provide the helix sequence above a junction, the junction sequence, the helix sequence below the junction, then the receptor and base helix sequences. Each of these files has to have columns 'side1' and 'side2', each of which gives the sequence (5' to 3') of the segment 5' of the loop (side1) or 3' of the loop (side2). All other columns are assumed to be annotations. For example, the file:
 ```
 side1	side2	r_name
 UAUGG	CCUAAG	11ntR
@@ -46,7 +46,7 @@ For example, the command:
 ```
 python ~/JunctionLibrary/assemble_tecto_seqs -a seq_params/loop_1.dat -b seq_params/helix_sides_8.dat seq_params/receptors_2.dat seq_params/base_1.dat -out tecto_rnas_16.dat
 ```
-Would generate 16 possible sequnecse, with 8 different helical contexts and 2 different receptors, like the output below: (all files should be included in JunctionLibrary/seq_params/ directory.)
+Would generate 16 possible sequences, with 8 different helical contexts and 2 different receptors, like the output below: (all files should be included in JunctionLibrary/seq_params/ directory.)
 ```
                                                   seq loop_name starting_seq  \
 0     CUAGGAUAUGGAAUGCACAGGGGAACCUGUGCAUUCCUAAGUCCUAG      GGAA         GGAA
