@@ -23,8 +23,7 @@ python ~/JunctionLibrary/assemble_tecto_seqs.py -h
   -out OUT_FILE, --out_file OUT_FILE
                         file to save output
 ```
-Each of the sequence files (with the exception of the loop) has to have columns 'side1' and 'side2', each of which gives the sequence (5' to 3') of the segment 5' of the loop (side1) or 3' of the loop (side2). All other columns are assumed to be annotations. For example:
- 
+Each of the sequence files (with the exception of the loop) has to have columns 'side1' and 'side2', each of which gives the sequence (5' to 3') of the segment 5' of the loop (side1) or 3' of the loop (side2). All other columns are assumed to be annotations. For example, the file:
 ```
 side1	side2	r_name
 UAUGG	CCUAAG	11ntR
@@ -36,8 +35,14 @@ UAUGG	CCUGUG	C7.10
 GAUGG	CCUGUAC	C7.2
 UAUGG	CCUGAAG	C7.9
 GAGGG	CCCUAAC	IC3
+GUAGG	CCUAAAC	VC2
+```gives the sequence of 10 distinct receptors, with distinct names (r_name). 
+
+The 'loop' file has to have a column named 'seq', e.g.:
 ```
-This file gives the sequence of 10 distinct receptors, with distinct names (r_name). 
+seq	loop_name
+GGAA	GGAA
+```
 
 In the `assemble_tecto_seqs` script, all of the combinations of loop, helix, receptor, base, and adapters are saved in a final output file.
 
