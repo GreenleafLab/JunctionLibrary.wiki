@@ -47,4 +47,55 @@ GGAA	GGAA
 
 In the `assemble_tecto_seqs` script, all of the combinations of loop, helix, receptor, base, and adapters are saved in a final output file.
 
+### Generating mutant sequences
+IF you want to generate single mutations of a set of sequences, you can use the script:
+```
+python ~/JunctionLibrary/mutate_seqs.py -h
+  -h, --help            show this help message and exit
+  -s SEQS, --seqs SEQS  sequences (i.e. side1 and side2) to mutate.
+  -p POSITIONS, --positions POSITIONS
+                        positions to mutate. should be a string, ; separated
+                        for two sides, comma separated for positions
+  -out OUT_FILE, --out_file OUT_FILE
+                        file to save output
+```
+This may be useful for generating all single mutants of a tertiary contact. You can also choose a subset of positions to mutate, i.e. -p "1,2,3;5" will mutate positions 1, 2, and 3 on side1 and position 5 on side2 (IMPORTANT: these are 0-indexed as is standard for python) (Also important: the semicolon and commas may mean you need this argument in double quotes).
+ 
+### Generating helix sequences
+If you want to generate a set of helix sequences based on a set of junction sequences and a 'base' sequence with different lengths/positions within the helix, you can use the script:
+```
+python ~/JunctionLibrary/make_helix_seqs.py -h
+  -h, --help            show this help message and exit
+  -c HELIX_CONTEXT, --helix_context HELIX_CONTEXT
+                        side1 of helix
+  -m MODE, --mode MODE  mode in which to insert junctions. Can be "along" =
+                        all possible locations in 8, 9, 10, 11 bp helices, or
+                        "standard" = one length in 8, 11, and three lengths in
+                        9 and 10 bp
+  -l LENGTHS [LENGTHS ...], --lengths LENGTHS [LENGTHS ...]
+  -o OFFSETS [OFFSETS ...], --offsets OFFSETS [OFFSETS ...]
+  -r JUNCTION_SEQS, --junction_seqs JUNCTION_SEQS
+                        side1 and side2 of the junction sequence
+  -f FLANK_TO_ADD, --flank_to_add FLANK_TO_ADD
+                        bases to add above and below junction seq.
+                        default="U_U"
+  -out OUT_FILE, --out_file OUT_FILE
+                        file to save output
+```
+This script allows you to use one of the default options on where to incorporate the junction ('along'), but you can also define. For example:
+```
+python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs.dat -r seq_params/junction_seqs_TAR.dat -l 10 -o 0
+```
+will put the junctions in 'junction_seqs_TAR.dat' into the center position of the length 10 sequence of each of the contexts given in 'seq_params/helix_seqs.dat'.
 
+If run as:
+```
+python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs.dat -r seq_params/junction_seqs_TAR.dat -l 9,10,10,11 -o 0,-1,1,0
+```
+will put the junctions in the center position of length 9 bp helix and the length 11 bp helix, as well as two positions in the length 10 helix.
+
+On the other hand:
+```
+python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs.dat -r seq_params/junction_seqs_TAR.dat -m along
+```
+will put the junctions in all possible positions in the length 8, 9, 10, and 11 bp helices.
