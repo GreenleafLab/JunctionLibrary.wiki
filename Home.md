@@ -183,18 +183,18 @@ python ~/JunctionLibrary/make_helix_seqs.py -h
 ```
 This script allows you to use one of the default options on where to incorporate the junction ('along'), but you can also define. For example:
 ```
-python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs.dat -r seq_params/junction_seqs_TAR.dat -l 10 -o 0
+python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs_2.dat -r seq_params/junction_seqs_TAR.dat -l 10 -o 0
 ```
 will put the junctions in 'junction_seqs_TAR.dat' into the center position of the length 10 sequence of each of the contexts given in 'seq_params/helix_seqs.dat'.
 
 If run as:
 ```
-python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs.dat -r seq_params/junction_seqs_TAR.dat -l 9,10,10,11 -o 0,-1,1,0
+python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs_2.dat -r seq_params/junction_seqs_TAR.dat -l 9,10,10,11 -o 0,-1,1,0
 ```
 will put the junctions in the center position of length 9 bp helix and the length 11 bp helix, as well as two positions in the length 10 helix.
 
 On the other hand:
 ```
-python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs.dat -r seq_params/junction_seqs_TAR.dat -m along
+python ~/JunctionLibrary/make_helix_seqs.py -c seq_params/helix_seqs_2.dat -r seq_params/junction_seqs_TAR.dat -m along
 ```
 will put the junctions in all possible positions in the length 8, 9, 10, and 11 bp helices.
